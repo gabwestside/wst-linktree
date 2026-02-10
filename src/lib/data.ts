@@ -1,55 +1,20 @@
-import {
-  Github,
-  Globe,
-  Instagram,
-  Linkedin,
-  Mail,
-  MessageCircle,
-} from 'lucide-react'
-import type { Profile } from './types'
-import { makeWhatsAppLink } from './utils'
+import { Instagram, Mail, MessageCircle } from "lucide-react";
+import type { Profile } from "./types";
+import { makeWhatsAppLink } from "./utils";
 
 export const profile: Profile = {
-  name: 'Gabriel Rodrigues',
-  role: 'Desenvolvedor de Software',
-  about:
-    'Profissional da área de Tecnologia como Desenvolvedor Web Fullstack e prestador de serviços. Para saber mais, entre em contato.',
-  avatar: '/profile-photo.png',
-  brand: {
-    base: '#7417EA',
-    dark: '#5A12B6',
-    headerFrom: '#7417EA',
-    headerTo: '#9C27FF',
-  },
+  name: "Wladyanne Melgaço",
+  role: "Fisioterapeuta",
+  bio: "Atendimento humanizado, foco em qualidade de vida e bem-estar. 👵🏼👴🏽",
+  cover: "/cover.png",
+  avatar: "/avatar.png",
   contacts: [
-    {
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/gabriel-moura-706541200/',
-      icon: Linkedin,
-    },
-    {
-      label: 'Site Profissional',
-      href: 'https://gabwestside.vercel.app/',
-      icon: Globe,
-    },
-    { label: 'GitHub', href: 'https://github.com/gabwestside/', icon: Github },
-    {
-      label: 'Instagram',
-      href: 'https://instagram.com/gabwestside',
-      icon: Instagram,
-    },
-    {
-      label: 'WhatsApp',
-      href: makeWhatsAppLink(
-        '+55 85 99272-9746',
-        'Olá! Vim pelo seu cartão de visitas.'
-      ),
-      icon: MessageCircle,
-    },
-    { label: 'E‑mail', href: 'mailto:gabrielnfl13@gmail.com', icon: Mail },
+    { label: "Instagram", href: "https://instagram.com/wladyfisio", icon: Instagram },
+    { label: "WhatsApp", href: makeWhatsAppLink("+55 85 99901-8228", "Olá! Vim pelo seu Link de contato."), icon: MessageCircle },
+    { label: "E‑mail", href: "mailto:wladyannekellen@gmail.com", icon: Mail },
   ],
   pix: {
-    key: '00020126580014BR.GOV.BCB.PIX01368443eea2-eed6-46af-859b-b614e3f8b8995204000053039865802BR5917Gabriel Rodrigues6009SAO PAULO62140510NN6SVKtEMx6304F4C8',
-    qrImage: '/pix-qr.jpg',
+    key: "gabrielnfl13@gmail.com",
+    qrImage: "/pix-qr.jpg",
   },
-}
+};

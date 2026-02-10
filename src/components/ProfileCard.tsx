@@ -1,5 +1,6 @@
 import { QrCode } from 'lucide-react'
 import { useState, type SetStateAction } from 'react'
+import { theme } from '../lib/theme'
 import type { Profile } from '../lib/types'
 import { LinkRow } from './LinkRow'
 import { PixModal } from './PixModal'
@@ -10,57 +11,57 @@ interface ProfileCardProps {
 }
 
 export function ProfileCard({ profile, onImageLoad }: ProfileCardProps) {
-  const [pixOpen, setPixOpen] = useState(false)
+  const [pixOpen, setPixOpen] = useState(false);
 
   return (
-    <section className='w-full max-w-xl bg-neutral-900/80 backdrop-blur rounded-3xl shadow-2xl border border-white/10 p-6'>
-      <div className='w-full flex justify-center -mt-16'>
-        <div className='relative'>
+    <section className="w-full max-w-xl rounded-3xl border border-black/5 bg-white/70 backdrop-blur shadow-[0_10px_30px_-10px_rgba(0,0,0,.25)] p-6">
+      {/* Avatar */}
+      <div className="w-full flex justify-center -mt-16">
+        <div className="relative">
           <img
             onLoad={() => onImageLoad!(false)}
             src={profile.avatar}
             alt={profile.name}
-            className='h-28 w-28 rounded-full object-cover ring-4 ring-white/90 shadow-xl'
+            className="h-28 w-28 rounded-full object-cover ring-4 ring-white shadow-xl"
           />
-          <div className='absolute -inset-1 rounded-full bg-gradient-to-tr from-white/20 to-transparent blur-lg -z-10' />
+          {/* brilho delicado */}
+          <div className="absolute -inset-1 rounded-full bg-white/40 blur-lg -z-10 opacity-60" />
         </div>
       </div>
 
-      <div className='mt-4 text-center'>
-        <h1 className='text-2xl font-semibold tracking-tight'>
-          {profile.name}
-        </h1>
-        <p className='text-sm text-neutral-300 mt-1'>{profile.role}</p>
+      {/* Header */}
+      <div className="mt-4 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight text-[color:var(--ink)]" style={{ ['--ink' as any]: theme.ink }}>{profile.name}</h1>
+        <p className="text-sm text-zinc-600 mt-1">{profile.role}</p>
       </div>
 
-      <p className='text-sm text-neutral-300/90 leading-relaxed text-center mt-5'>
-        {profile.about}
+      {/* Bio */}
+      <p className="text-sm text-zinc-700/90 leading-relaxed text-center mt-5">
+        {profile.bio}
       </p>
 
-      <div className='mt-7 space-y-3'>
-        {profile.contacts.map((item: (typeof profile.contacts)[0]) => (
-          <LinkRow key={item.label} item={item} color={profile.brand} />
+      {/* Links */}
+      <div className="mt-7 space-y-3">
+        {profile.contacts.map((item) => (
+          <LinkRow key={item.label} item={item} />
         ))}
 
+        {/* PIX */}
         <button
           onClick={() => setPixOpen(true)}
-          className='w-full group flex items-center gap-3 rounded-2xl px-5 py-4 font-medium shadow-md border border-white/10 hover:opacity-80 transition cursor-pointer'
-          style={{ backgroundColor: profile.brand.base }}
+          className="w-full group flex items-center gap-3 rounded-2xl px-5 py-4 font-medium border border-black/5 shadow-md"
+          style={{ backgroundColor: theme.base }}
         >
-          <span className='p-2 rounded-xl bg-white/15'>
-            <QrCode className='h-5 w-5' />
+          <span className="p-2 rounded-xl bg-white/40">
+            <QrCode className="h-5 w-5" />
           </span>
-          <span className='flex-1 text-left'>Pagamento Pix</span>
+          <span className="flex-1 text-left">Pagamento Pix</span>
+          {/* <span className="opacity-70 group-hover:opacity-100 transition">➜</span> */}
         </button>
       </div>
 
-      {pixOpen && (
-        <PixModal
-          onClose={() => setPixOpen(false)}
-          brand={profile.brand}
-          pix={profile.pix}
-        />
-      )}
+      {/* Modal PIX */}
+      {pixOpen && <PixModal onClose={() => setPixOpen(false)} pix={profile.pix} />}
     </section>
-  )
+  );
 }
